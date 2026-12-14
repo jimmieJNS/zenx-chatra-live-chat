@@ -5,7 +5,7 @@ Manages the Chatra live-chat widget (ID, position, colour, mobile/checkout visib
 - **Version:** v1.0.0
 - **Requires:** Zen Cart 2.2.0–2.2.2
 - **Author:** zenX
-- **Repository:** `JimmyJNS/zenx-chatra-live-chat` (to be created — see the setup checklist in the main zenx repo)
+- **Repository:** `jimmieJNS/zenx-chatra-live-chat` (to be created — see the setup checklist in the main zenx repo)
 
 ## Install
 
