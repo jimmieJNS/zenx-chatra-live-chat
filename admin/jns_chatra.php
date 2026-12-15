@@ -1,5 +1,5 @@
 <?php
-/** Tools > Chatra Live Chat settings. One chat button only (Chatra / Gina). */
+/** Tools > Chatra Live Chat settings. */
 require 'includes/application_top.php';
 global $db, $messageStack;
 
@@ -7,8 +7,18 @@ function jns_chatra_e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF
 function jns_chatra_current($key, $default = '') { return defined($key) ? constant($key) : $default; }
 function jns_chatra_save($key, $value) {
     global $db;
-    $db->Execute("UPDATE " . TABLE_CONFIGURATION . " SET configuration_value = '"
-        . zen_db_input($value) . "' WHERE configuration_key = '" . zen_db_input($key) . "'");
+    $check = $db->Execute("SELECT configuration_id FROM " . TABLE_CONFIGURATION
+        . " WHERE configuration_key = '" . zen_db_input($key) . "' LIMIT 1");
+    if ($check->EOF) {
+        $db->Execute("INSERT INTO " . TABLE_CONFIGURATION
+            . " (configuration_title, configuration_key, configuration_value, configuration_description,"
+            . " configuration_group_id, sort_order, date_added) VALUES ('" . zen_db_input($key) . "', '"
+            . zen_db_input($key) . "', '" . zen_db_input($value)
+            . "', 'Managed on Tools > Chatra Live Chat.', 0, 10, NOW())");
+    } else {
+        $db->Execute("UPDATE " . TABLE_CONFIGURATION . " SET configuration_value = '"
+            . zen_db_input($value) . "' WHERE configuration_key = '" . zen_db_input($key) . "'");
+    }
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -64,9 +74,10 @@ $showCheckout = jns_chatra_current('JNS_CHATRA_SHOW_CHECKOUT', '1') === '1';
 <?php require DIR_WS_INCLUDES . 'header.php'; ?>
 <div class="container-fluid">
 <h1>Chatra Live Chat</h1>
-<p>Chatra is the store's one chat button (Gina answers). This page replaces the
-snippet that was pasted into the live template header — turn it on or off,
-change the widget, or move the button here. No second chat button is added.</p>
+<p>Manage the Chatra live-chat widget here — turn it on or off, change the
+widget, or move the button. No template edit is needed; if you previously
+pasted a Chatra snippet into your template, remove it so only one chat
+button shows. Chats are answered in your Chatra account, not in Zen Cart.</p>
 <?php if (!$hasId) { ?>
 <div class="alert alert-warning">No Chatra widget ID is saved yet, so no chat button shows on the storefront. Paste the widget ID (or the whole Chatra snippet) below.</div>
 <?php } elseif (!$enabled) { ?>

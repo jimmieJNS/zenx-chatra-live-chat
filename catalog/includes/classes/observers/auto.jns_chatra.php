@@ -1,6 +1,6 @@
 <?php
 /** zenX Chatra observer: injects the Chatra widget from Tools > Chatra Live Chat settings.
- *  One chat button only — Chatra (Gina). No JP chat button is added here. */
+ *  Injects the Chatra widget script when enabled and a widget ID is set. */
 class zcObserverJnsChatra extends base
 {
     public function __construct()

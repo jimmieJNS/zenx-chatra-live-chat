@@ -1,36 +1,67 @@
 # zenX Chatra Live Chat
 
-Manages the Chatra live-chat widget (ID, position, colour, mobile/checkout visibility) from Tools > Chatra Live Chat.
+Chatra live chat widget managed from **Tools > Chatra Live Chat** for Zen Cart 2.2.x: enable/disable, widget ID, button position and colour, and mobile/checkout visibility. Chatra is a third-party live-chat service — this plugin only manages its widget settings on your store; it is not Chatra itself and it is not affiliated with Chatra. You need your own Chatra account and widget ID; none is bundled.
 
-- **Version:** v1.0.0
-- **Requires:** Zen Cart 2.2.0–2.2.2
-- **Author:** zenX
-- **Repository:** `jimmieJNS/zenx-chatra-live-chat` (to be created — see the setup checklist in the main zenx repo)
+---
 
 ## Install
 
-1. Download the latest release zip from this repo's [Releases](../../releases) page.
-2. In Zen Cart admin go to **Tools > Plugin Manager**, click **Upload**, and upload the zip.
-3. Find the plugin in the list and click **Install**, then **Enable** it.
-4. Configure it as described in [INSTRUCTIONS.md](INSTRUCTIONS.md).
+1. Back up your store files and database, and test on a copy of your store
+   first if you can.
+2. Unzip the download and copy the plugin folder so the store contains
+   `zc_plugins/JnsChatra/v1.0.0/manifest.php` (that is, upload the `JnsChatra`
+   folder into `zc_plugins/`, keeping the `v1.0.0` version folder inside it).
+   Do not rename the `JnsChatra` folder and do not copy the files loose into
+   the store root. No core files are edited.
+3. In Zen Cart admin go to **Modules > Plugin Manager**, find the plugin,
+   and click **Install**.
+4. Go to **Tools > Chatra Live Chat**, paste your own Chatra widget ID
+   (blank by default — without it no chat button shows), and check the
+   storefront. If you previously pasted a Chatra snippet into your
+   template, remove it so only one chat button shows.
 
-## What it does
+## Upgrade
 
-Manages the Chatra live-chat widget (ID, position, colour, mobile/checkout visibility) from Tools > Chatra Live Chat.
+Back up first. Replace `zc_plugins/JnsChatra/v1.0.0/` with the new
+package contents (or add the newer version folder) and run the Plugin
+Manager upgrade/install as prompted. Existing `JNS_CHATRA_*` settings
+(including your widget ID) are kept; only missing settings/pages are
+added.
 
-Requires a Chatra account and widget ID. This plugin is only a settings wrapper — it is not Chatra itself and is not affiliated with Chatra.
+## Uninstall
 
-Full step-by-step instructions — every setting, where it lives, and day-to-day use — are in **[INSTRUCTIONS.md](INSTRUCTIONS.md)**.
+In **Modules > Plugin Manager**, uninstall **zenX Chatra Live Chat**.
+That removes the **Tools > Chatra Live Chat** admin page, the
+`JNS_CHATRA_*` configuration keys (widget ID included), and the plugin's
+hidden configuration group, so the widget script is no longer injected.
 
-## Support
+## Data retained / purge (complete removal)
 
-Please report problems by opening an **Issue** on this repo (once it is published). Include your Zen Cart version, the plugin version, and the steps to reproduce the problem.
+Retained on uninstall: nothing in your Zen Cart database. Your Chatra
+account, agents, chats, and history live in Chatra and are **not**
+deleted or closed by uninstalling this plugin.
 
-## Contributing
+To purge completely after uninstalling, delete the
+`zc_plugins/JnsChatra/` folder. If any settings remain (for example after
+a partial uninstall), run the SQL below, replacing `PREFIX_` with your
+Zen Cart `DB_PREFIX` (often blank). To close the chat service itself,
+do that in your Chatra account.
 
-Pull requests are welcome. Please keep changes focused, test them on a clean Zen Cart install, and update INSTRUCTIONS.md if a setting changes.
+```sql
+DELETE FROM PREFIX_configuration WHERE configuration_key LIKE 'JNS_CHATRA_%';
+DELETE FROM PREFIX_configuration_group
+ WHERE configuration_group_title = 'zenX Chatra';
+DELETE FROM PREFIX_admin_pages_to_profiles WHERE page_key = 'toolsJnsChatra';
+```
 
-## License
+## External services
 
-Licensed under the **GNU General Public License v2.0** (the same licence Zen Cart itself uses) — see [LICENSE](LICENSE).
-
+This plugin loads one external service, and only when it is enabled
+**and** you have entered a widget ID: the shopper's browser loads the
+Chatra widget script from `https://call.chatra.io/chatra.js`, after which
+Chatra's own service handles the chat (your Chatra account's privacy
+terms apply to chat data). The plugin itself sends nothing server-side
+and bundles no widget ID. With the plugin disabled or the widget ID
+blank, no external call is made. Chatra is a third-party service; this
+plugin only manages its widget settings and is not affiliated with
+Chatra.
