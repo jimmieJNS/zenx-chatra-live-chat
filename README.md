@@ -1,67 +1,30 @@
-# zenX Chatra Live Chat
+# zenX Chatra Live Chat v1.0.6
 
-Chatra live chat widget managed from **Tools > Chatra Live Chat** for Zen Cart 2.2.x: enable/disable, widget ID, button position and colour, and mobile/checkout visibility. Chatra is a third-party live-chat service — this plugin only manages its widget settings on your store; it is not Chatra itself and it is not affiliated with Chatra. You need your own Chatra account and widget ID; none is bundled.
-
----
+Managed from Configuration > zenX Chatra Live Chat. Encapsulated plugin, no core file changes.
 
 ## Install
 
-1. Back up your store files and database, and test on a copy of your store
-   first if you can.
-2. Unzip the download and copy the plugin folder so the store contains
-   `zc_plugins/JnsChatra/v1.0.0/manifest.php` (that is, upload the `JnsChatra`
-   folder into `zc_plugins/`, keeping the `v1.0.0` version folder inside it).
-   Do not rename the `JnsChatra` folder and do not copy the files loose into
-   the store root. No core files are edited.
-3. In Zen Cart admin go to **Modules > Plugin Manager**, find the plugin,
-   and click **Install**.
-4. Go to **Tools > Chatra Live Chat**, paste your own Chatra widget ID
-   (blank by default — without it no chat button shows), and check the
-   storefront. If you previously pasted a Chatra snippet into your
-   template, remove it so only one chat button shows.
+Copy `ZenxChatra` into `zc_plugins/` so the plugin lives at `zc_plugins/ZenxChatra/v1.0.6/`, then install **zenX Chatra Live Chat** from Admin > Plugins > Plugin Manager.
 
-## Upgrade
+## Upgrading from v1.0.0 or earlier (plugin renamed in v1.0.1)
 
-Back up first. Replace `zc_plugins/JnsChatra/v1.0.0/` with the new
-package contents (or add the newer version folder) and run the Plugin
-Manager upgrade/install as prompted. Existing `JNS_CHATRA_*` settings
-(including your widget ID) are kept; only missing settings/pages are
-added.
+Copy the `ZenxChatra` folder into `zc_plugins/`, then install **zenX Chatra Live Chat** v1.0.1 from Admin > Plugins > Plugin Manager. Do not uninstall the old plugin first. The installer migrates the old registration, admin page and profile grants; configuration keys, settings and data are unchanged. Once v1.0.1 shows installed and enabled, delete the old plugin folder from `zc_plugins/`.
+## Upgrading to v1.0.2
 
-## Uninstall
+Copy the `ZenxChatra` folder into `zc_plugins/`, upgrade **zenX Chatra Live Chat** in Admin > Plugins > Plugin Manager, then delete the old version folder. Settings carry over; v1.0.2 adds side floating-tab positions and a tab/round style choice under Configuration > zenX Chatra Live Chat.
 
-In **Modules > Plugin Manager**, uninstall **zenX Chatra Live Chat**.
-That removes the **Tools > Chatra Live Chat** admin page, the
-`JNS_CHATRA_*` configuration keys (widget ID included), and the plugin's
-hidden configuration group, so the widget script is no longer injected.
+## Upgrading to v1.0.3
 
-## Data retained / purge (complete removal)
+Copy the `ZenxChatra` folder into `zc_plugins/`, upgrade **zenX Chatra Live Chat** in Admin > Plugins > Plugin Manager, then delete the old version folder. Settings carry over. v1.0.3 adds custom button styles under Configuration > zenX Chatra Live Chat — custom pill, pill outline, vertical edge tab, round with text, and rounded square — plus a **Button text** setting used by those custom styles (blank = "Chat with us"). Custom buttons follow the Button position and Button color settings and show a red unread-count badge. Chatra's built-in Tab text is still set in the Chatra dashboard.
 
-Retained on uninstall: nothing in your Zen Cart database. Your Chatra
-account, agents, chats, and history live in Chatra and are **not**
-deleted or closed by uninstalling this plugin.
+## Upgrading to v1.0.4
 
-To purge completely after uninstalling, delete the
-`zc_plugins/JnsChatra/` folder. If any settings remain (for example after
-a partial uninstall), run the SQL below, replacing `PREFIX_` with your
-Zen Cart `DB_PREFIX` (often blank). To close the chat service itself,
-do that in your Chatra account.
+Copy the `ZenxChatra` folder into `zc_plugins/`, upgrade **zenX Chatra Live Chat** in Admin > Plugins > Plugin Manager, then delete the old version folder. Settings carry over. v1.0.4 changes **Button color** under Configuration > zenX Chatra Live Chat to a color picker synced with the hex value; tick **Use Chatra default color** for the previous blank/default behavior.
 
-```sql
-DELETE FROM PREFIX_configuration WHERE configuration_key LIKE 'JNS_CHATRA_%';
-DELETE FROM PREFIX_configuration_group
- WHERE configuration_group_title = 'zenX Chatra';
-DELETE FROM PREFIX_admin_pages_to_profiles WHERE page_key = 'toolsJnsChatra';
-```
+## Upgrading to v1.0.5
 
-## External services
+Copy the `ZenxChatra` folder into `zc_plugins/`, upgrade **zenX Chatra Live Chat** in Admin > Plugins > Plugin Manager, then delete the old version folder. Settings carry over. v1.0.5 adds a green online / red offline status dot on the custom button styles. Chatra's JS API does not expose whether an agent is signed in, so set **Online hours** and **Timezone** under Configuration > zenX Chatra Live Chat to the hours someone is watching Chatra (e.g. `Mon-Fri 07:30-16:00; Sat 08:00-15:00`, `America/New_York`); the dot is green inside those hours and red outside, re-checked every minute. Blank Online hours hides the dot. Built-in Tab/Round styles cannot carry the dot.
 
-This plugin loads one external service, and only when it is enabled
-**and** you have entered a widget ID: the shopper's browser loads the
-Chatra widget script from `https://call.chatra.io/chatra.js`, after which
-Chatra's own service handles the chat (your Chatra account's privacy
-terms apply to chat data). The plugin itself sends nothing server-side
-and bundles no widget ID. With the plugin disabled or the widget ID
-blank, no external call is made. Chatra is a third-party service; this
-plugin only manages its widget settings and is not affiliated with
-Chatra.
+## Upgrading to v1.0.6
+
+Copy the `ZenxChatra` folder into `zc_plugins/`, upgrade **zenX Chatra Live Chat** in Admin > Plugins > Plugin Manager, then delete the old version folder. Settings carry over unchanged.
