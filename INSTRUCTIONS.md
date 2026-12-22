@@ -1,6 +1,6 @@
-# zenX Chatra Live Chat v1.0.6 - Instructions
+# zenX Chatra Live Chat v1.0.7 - Instructions
 
-1. Copy `ZenxChatra` into `zc_plugins/` so the plugin lives at `zc_plugins/ZenxChatra/v1.0.6/`.
+1. Copy `ZenxChatra` into `zc_plugins/` so the plugin lives at `zc_plugins/ZenxChatra/v1.0.7/`.
 2. Install **zenX Chatra Live Chat** from Admin > Plugins > Plugin Manager.
 3. Configure it under Configuration > zenX Chatra Live Chat.
 
@@ -26,3 +26,7 @@ Copy the `ZenxChatra` folder into `zc_plugins/`, upgrade **zenX Chatra Live Chat
 ## Upgrading to v1.0.6
 
 Copy the `ZenxChatra` folder into `zc_plugins/`, upgrade **zenX Chatra Live Chat** in Admin > Plugins > Plugin Manager, then delete the old version folder. Settings carry over unchanged.
+
+## Upgrading to v1.0.7
+
+Copy the `ZenxChatra` folder into `zc_plugins/`, upgrade **zenX Chatra Live Chat** in Admin > Plugins > Plugin Manager, then delete the old version folder. Settings carry over unchanged. v1.0.7 is an admin-page layout cleanup only: General / Button / Online Hours / Help tabs under Configuration > zenX Chatra Live Chat, with search, expand/collapse, a sticky Save button with an unsaved-changes warning, status badges, and dark/light support. No setting, data or chat behavior changes.
