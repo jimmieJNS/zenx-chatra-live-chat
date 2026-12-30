@@ -1,4 +1,5 @@
 <?php
+if (!defined('IS_ADMIN_FLAG') && PHP_SAPI !== 'cli') { die('Illegal Access'); }
 /** zenX Chatra observer: injects the Chatra widget from Tools > Chatra Live Chat settings.
  *  One chat button only — Chatra (Gina). No JP chat button is added here.
  *
