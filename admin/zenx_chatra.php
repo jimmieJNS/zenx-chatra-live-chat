@@ -170,7 +170,7 @@ html[data-theme="dark"] .zxch .zxch-tab.active,body.dark .zxch .zxch-tab.active{
 <body>
 <?php require DIR_WS_INCLUDES . 'header.php'; ?>
 <div class="container-fluid zxch" id="zxchWrap">
-<h1>zenX Chatra Live Chat <span class="zxch-badge">v1.0.7</span></h1>
+<h1>zenX Chatra Live Chat <span class="zxch-badge">v1.0.8</span></h1>
 <div class="zxch-badges">
 <span class="zxch-badge <?php echo $enabled ? 'on' : 'off'; ?>">Chatra <?php echo $enabled ? 'ON' : 'off'; ?></span>
 <span class="zxch-badge <?php echo $hasId ? 'on' : 'warn'; ?>">Widget ID <?php echo $hasId ? 'saved' : 'not saved'; ?></span>

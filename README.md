@@ -1,4 +1,4 @@
-# zenX Chatra Live Chat v1.0.7
+# zenX Chatra Live Chat v1.0.8
 
 Managed from Configuration > zenX Chatra Live Chat. Encapsulated plugin, no core file changes.
 
@@ -32,3 +32,7 @@ Copy the `ZenxChatra` folder into `zc_plugins/`, upgrade **zenX Chatra Live Chat
 ## Upgrading to v1.0.7
 
 Copy the `ZenxChatra` folder into `zc_plugins/`, upgrade **zenX Chatra Live Chat** in Admin > Plugins > Plugin Manager, then delete the old version folder. Settings carry over unchanged. v1.0.7 is an admin-page layout cleanup only: General / Button / Online Hours / Help tabs under Configuration > zenX Chatra Live Chat, with search, expand/collapse, a sticky Save button with an unsaved-changes warning, status badges, and dark/light support. No setting, data or chat behavior changes.
+
+## v1.0.8 (2026-12-23)
+
+Compatibility widened to Zen Cart 2.0.0-2.2.3 (PHP 8.0+). Installer configuration key writes/deletes now fall back to direct DB writes on 2.0.0. No settings or data changes; upgrade via Plugin Manager as usual and delete the old version folder afterwards.
